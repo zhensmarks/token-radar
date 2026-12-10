@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar: pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tag">Protocols with no token yet, ranked by what a launch could be worth</p>
+    </div>
+  </div>
+  <div class="stamp" id="stamp"></div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Snapshot summary"></section>
+
+<section class="controls" aria-label="Filters">
+  <div class="tabs" role="tablist">
+    <button class="tab is-on" id="tab-pre" role="tab" aria-selected="true">Pre-token board</button>
+    <button class="tab" id="tab-live" role="tab" aria-selected="false">Tokens already live</button>
+  </div>
+  <div class="filters">
+    <label class="field">
+      <span>Search</span>
+      <input id="q" type="search" placeholder="protocol, category or chain" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Category</span>
+      <select id="cat"></select>
+    </label>
+    <label class="field">
+      <span>Chain</span>
+      <select id="chain"></select>
+    </label>
+    <label class="field">
+      <span>Floor</span>
+      <select id="floor">
+        <option value="0">any TVL</option>
+        <option value="5000000">$5M and up</option>
+        <option value="50000000">$50M and up</option>
+        <option value="500000000">$500M and up</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Sort</span>
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7d growth</option>
+        <option value="tenure">Years without a token</option>
+        <option value="confidence">Confidence</option>
+      </select>
+    </label>
+  </div>
+  <p class="count" id="count"></p>
+</section>
+
+<main id="board" tabindex="-1">
+  <table class="grid" id="grid">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Protocol</th>
+        <th>Category</th>
+        <th class="num">TVL</th>
+        <th class="num">7d change</th>
+        <th class="num">Tokenless for</th>
+        <th class="num">Implied value</th>
+        <th class="share">Share of top</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches these filters.</p>
+</main>
+
+<aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
+
+<footer class="foot">
+  <div class="formula">
+    <h2>How the number is made</h2>
+    <p><code>implied = TVL &times; category multiple &times; momentum &times; tenure &times; chain depth</code></p>
+    <ul>
+      <li><b>Category multiple</b>: the FDV a launch in that category has carried per dollar of TVL. A table of categories, never of names.</li>
+      <li><b>Momentum</b>: 7-day TVL growth, rewarded at 0.45 per 100 per cent and punished at 0.60, clamped to -60..150 and floored at 0.55.</li>
+      <li><b>Tenure</b>: a hump over the days run with no token. Under 90 days nothing is proven; one to three years is the peak; past five the launch is discounted again.</li>
+      <li><b>Chain depth</b>: 0.95 to 1.12, from the deepest chain the protocol names.</li>
+    </ul>
+    <p class="note">Every row carries its own factors, so the arithmetic can be checked by hand. The board is a claim about value, never a promise of a token.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
